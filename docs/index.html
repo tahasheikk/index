@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d16">
+  <meta name="description" content="مستندات پروژه V8 Muscle؛ بازی مسابقه‌ای و شبیه‌ساز صدای موتور مبتنی بر HTML، CSS و JavaScript">
+  <title>مستندات V8 Muscle | راهنمای پروژه</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d16;
+      --panel: #101827;
+      --panel-2: #141f30;
+      --line: rgba(255,255,255,.10);
+      --text: #edf3fb;
+      --muted: #9aabc0;
+      --cyan: #38bdf8;
+      --teal: #2dd4bf;
+      --gold: #fbbf24;
+      --red: #fb7185;
+      --radius: 18px;
+      font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 4%, rgba(14,165,233,.14), transparent 27rem),
+        radial-gradient(circle at 90% 20%, rgba(251,191,36,.08), transparent 25rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(8,13,22,.88); backdrop-filter: blur(14px);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: .04em; }
+    .brand-mark {
+      display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px;
+      color: #07111c; font-weight: 1000; background: linear-gradient(135deg,var(--cyan),var(--teal));
+      box-shadow: 0 8px 28px rgba(45,212,191,.18);
+    }
+    .brand small { display: block; color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: 0; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .nav-links a { color: var(--muted); font-size: 13px; padding: 7px 10px; border-radius: 9px; }
+    .nav-links a:hover { color: var(--text); background: rgba(255,255,255,.07); }
+    .hero { padding: 76px 0 46px; }
+    .eyebrow { color: var(--teal); font-size: 12px; font-weight: 800; letter-spacing: .16em; }
+    h1 { margin: 10px 0 12px; font-size: clamp(36px, 6vw, 66px); line-height: 1.2; letter-spacing: -.04em; }
+    .gradient-text { background: linear-gradient(90deg,var(--cyan),var(--teal),var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { max-width: 760px; margin: 0; color: var(--muted); font-size: 17px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 11px 18px; border-radius: 12px; font-weight: 800; font-size: 14px; border: 1px solid var(--line); transition: .2s; }
+    .btn-primary { color: #06121b; border: 0; background: linear-gradient(100deg,var(--cyan),var(--teal)); }
+    .btn-secondary { background: rgba(255,255,255,.04); }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; }
+    .tag { padding: 5px 11px; color: #c3d1e2; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.035); font-size: 12px; }
+    .section { padding: 36px 0; scroll-margin-top: 90px; }
+    .section-head { margin-bottom: 18px; }
+    .section-head h2 { margin: 0 0 5px; font-size: clamp(23px,3vw,31px); }
+    .section-head p { margin: 0; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(12,1fr); gap: 15px; }
+    .card { grid-column: span 4; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg,rgba(20,31,48,.92),rgba(13,21,34,.94)); }
+    .card.span-6 { grid-column: span 6; }
+    .card.span-12 { grid-column: span 12; }
+    .card-icon { display: grid; place-items: center; width: 43px; height: 43px; margin-bottom: 12px; border-radius: 13px; color: var(--cyan); background: rgba(56,189,248,.11); font-size: 21px; }
+    .card h3 { margin: 0 0 7px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .feature-list { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px 18px; padding: 0; margin: 8px 0 0; list-style: none; }
+    .feature-list li { color: #c8d5e5; font-size: 14px; }
+    .feature-list li::before { content: "✓"; color: var(--teal); font-weight: 900; margin-left: 9px; }
+    .tech { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.025); }
+    .tech b { display: block; font-size: 14px; }
+    .tech span { display: block; color: var(--muted); font-size: 12px; }
+    .tech-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; color: #07111c; font-size: 11px; font-weight: 1000; background: var(--gold); flex: 0 0 auto; }
+    .tech:nth-child(2) .tech-mark { background: var(--cyan); }
+    .tech:nth-child(3) .tech-mark { background: var(--gold); }
+    .tech:nth-child(4) .tech-mark { background: var(--teal); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; min-width: 540px; background: rgba(255,255,255,.02); }
+    th,td { padding: 12px 15px; text-align: right; border-bottom: 1px solid var(--line); font-size: 13px; }
+    th { color: var(--teal); background: rgba(255,255,255,.035); }
+    td { color: #c9d5e4; }
+    tr:last-child td { border-bottom: 0; }
+    kbd { display: inline-block; min-width: 27px; padding: 2px 7px; margin: 2px; text-align: center; border: 1px solid rgba(255,255,255,.18); border-bottom-width: 3px; border-radius: 7px; color: var(--text); background: #1b2738; font: 12px ui-monospace,monospace; direction: ltr; }
+    .notice { padding: 16px 18px; border: 1px solid rgba(251,191,36,.25); border-right: 3px solid var(--gold); border-radius: 13px; background: rgba(251,191,36,.055); color: #e6d7aa; font-size: 13px; }
+    .steps { counter-reset: step; display: grid; gap: 12px; }
+    .step { position: relative; padding: 15px 58px 15px 17px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.025); }
+    .step::before { counter-increment: step; content: counter(step); position: absolute; right: 15px; top: 15px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; color: #07111c; background: var(--teal); font-weight: 900; }
+    .step b { display: block; margin-bottom: 3px; }
+    .step span { display: block; color: var(--muted); font-size: 13px; }
+    code { padding: 2px 6px; border-radius: 6px; color: #a5e8f8; background: rgba(56,189,248,.10); direction: ltr; unicode-bidi: embed; }
+    .file-tree { padding: 17px 20px; border: 1px solid var(--line); border-radius: 14px; color: #c5d3e4; background: #090f19; font: 13px/2 ui-monospace,Consolas,monospace; direction: ltr; white-space: pre-wrap; }
+    .footer { margin-top: 34px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    @media(max-width:760px) {
+      .nav { align-items: flex-start; flex-direction: column; padding: 13px 0; gap: 8px; }
+      .nav-links { gap: 2px; }
+      .nav-links a { font-size: 12px; padding: 5px 7px; }
+      .hero { padding-top: 48px; }
+      .card,.card.span-6 { grid-column: span 12; }
+      .feature-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="ابتدای مستندات V8 Muscle">
+        <span class="brand-mark">V8</span>
+        <span>V8 MUSCLE <small>مستندات پروژه</small></span>
+      </a>
+      <nav class="nav-links" aria-label="فهرست مستندات">
+        <a href="#about">معرفی</a>
+        <a href="#technology">فناوری‌ها</a>
+        <a href="#modes">حالت‌ها</a>
+        <a href="#controls">کنترل‌ها</a>
+        <a href="#structure">ساختار</a>
+        <a href="#deployment">انتشار</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="eyebrow">PROJECT DOCUMENTATION · V8 MUSCLE</div>
+      <h1>راهنمای پروژه <span class="gradient-text">V8 Muscle</span></h1>
+      <p>
+        V8 Muscle یک بازی مسابقه‌ای مرورگری و شبیه‌ساز صدای موتور است. در این پروژه،
+        بازیکن می‌تواند خودرو انتخاب کند، گاز و ترمز بدهد، دنده را تغییر دهد و در حالت مسابقه
+        برای کسب امتیاز و عبور از مراحل تلاش کند.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="../">▶ اجرای بازی</a>
+        <a class="btn btn-secondary" href="#controls">مشاهده راهنمای کنترل‌ها</a>
+      </div>
+      <div class="hero-tags">
+        <span class="tag">وب‌سایت استاتیک</span>
+        <span class="tag">HTML + CSS + JavaScript</span>
+        <span class="tag">Canvas 2D</span>
+        <span class="tag">Web Audio API</span>
+        <span class="tag">GitHub Pages</span>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="section-head">
+        <h2>۱. معرفی پروژه</h2>
+        <p>هدف، ساخت یک تجربه رانندگی و مسابقه‌ای سبک است که مستقیماً در مرورگر اجرا شود.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-icon">🏁</div>
+          <h3>حالت مسابقه</h3>
+          <p>رقابت مرحله‌ای با خودروهای رقیب، مدیریت گاز و تعویض دنده برای رسیدن به عملکرد بهتر.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">⚙️</div>
+          <h3>شبیه‌ساز موتور</h3>
+          <p>امکان کنترل دور موتور و دنده برای شنیدن واکنش صوتی موتور بدون تمرکز بر رقابت مرحله‌ای.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🏆</div>
+          <h3>امتیاز و رکورد</h3>
+          <p>ثبت چند رکورد برتر در حافظه محلی مرورگر و نمایش نتیجه و آمار مسابقه.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="technology" class="section">
+      <div class="section-head">
+        <h2>۲. فناوری‌های استفاده‌شده</h2>
+        <p>بازی در سمت کاربر و داخل مرورگر اجرا می‌شود و برای اجرای اصلی به سرور برنامه‌نویسی‌شده نیاز ندارد.</p>
+      </div>
+      <div class="grid">
+        <div class="card span-6">
+          <div class="tech"><span class="tech-mark">HTML</span><div><b>HTML</b><span>ساختار صفحه، بخش بازی، داشبورد، دکمه‌ها و کنترل‌ها</span></div></div>
+          <div class="tech" style="margin-top:10px"><span class="tech-mark">CSS</span><div><b>CSS</b><span>چیدمان، رنگ‌ها، ظاهر پدال‌ها، نشانگرها و واکنش‌گرایی صفحه</span></div></div>
+          <div class="tech" style="margin-top:10px"><span class="tech-mark">JS</span><div><b>JavaScript</b><span>منطق مسابقه، حرکت، وضعیت خودرو، امتیازدهی و دریافت ورودی‌ها</span></div></div>
+          <div class="tech" style="margin-top:10px"><span class="tech-mark">API</span><div><b>Canvas 2D و Web Audio API</b><span>رسم صحنه بازی و تولید افکت‌های صوتی موتور و محیط</span></div></div>
+        </div>
+        <article class="card span-6">
+          <h3>چرا این پروژه Static است؟</h3>
+          <p>
+            فایل‌های پروژه پس از بارگذاری به مرورگر کاربر ارسال می‌شوند و کد JavaScript روی دستگاه او اجرا می‌شود.
+            برای نمایش بازی، پردازش سمت سرور یا پایگاه داده آنلاین لازم نیست؛ به همین دلیل می‌توان آن را با GitHub Pages میزبانی کرد.
+          </p>
+          <div class="notice" style="margin-top:15px">
+            رکوردها و وضعیت بی‌صدا بودن با <code>localStorage</code> در همان مرورگر ذخیره می‌شوند؛ این اطلاعات به سرور ارسال نمی‌شوند و بین دستگاه‌های مختلف همگام‌سازی نمی‌شوند.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="modes" class="section">
+      <div class="section-head">
+        <h2>۳. حالت‌های بازی و امکانات</h2>
+        <p>دو حالت اصلی از نوار بالای محیط بازی قابل انتخاب هستند.</p>
+      </div>
+      <div class="grid">
+        <article class="card span-6">
+          <div class="card-icon">🏎️</div>
+          <h3>Street Race</h3>
+          <p>در این حالت، بازیکن در مسابقه مرحله‌ای شرکت می‌کند، با حریف رقابت می‌کند و با تعویض به‌موقع دنده امتیاز بیشتری می‌گیرد. تعویض دنده در محدوده بهینه می‌تواند امتیاز Perfect Shift ایجاد کند.</p>
+        </article>
+        <article class="card span-6">
+          <div class="card-icon">🔊</div>
+          <h3>Engine Sound Simulator</h3>
+          <p>در این حالت می‌توان گاز، ترمز، کلاچ و دنده را برای تجربه تغییر صدای موتور کنترل کرد. حالت خلاص (N) نیز در این وضعیت در دسترس است.</p>
+        </article>
+        <article class="card span-12">
+          <h3>خودروهای قابل انتخاب</h3>
+          <ul class="feature-list">
+            <li>V8 Muscle</li>
+            <li>Turbo JDM</li>
+            <li>GT-R Spec</li>
+            <li>Apex V10</li>
+            <li>نمایش دور موتور و سرعت</li>
+            <li>پدال‌های گاز، ترمز و کلاچ</li>
+            <li>صدای موتور و افکت‌های محیطی</li>
+            <li>امتیاز، مراحل و جدول رکوردهای محلی</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="controls" class="section">
+      <div class="section-head">
+        <h2>۴. راهنمای کنترل بازی</h2>
+        <p>می‌توان از کنترل‌های داخل صفحه یا صفحه‌کلید استفاده کرد.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>عملکرد</th><th>کلیدهای صفحه‌کلید</th><th>کنترل داخل صفحه</th></tr></thead>
+          <tbody>
+            <tr><td>گاز</td><td><kbd>→</kbd> یا <kbd>D</kbd> یا <kbd>Space</kbd></td><td>نگه‌داشتن پدال GAS</td></tr>
+            <tr><td>ترمز</td><td><kbd>←</kbd> یا <kbd>A</kbd> یا <kbd>S</kbd></td><td>نگه‌داشتن پدال BRAKE</td></tr>
+            <tr><td>کلاچ</td><td><kbd>Shift</kbd> یا <kbd>C</kbd></td><td>نگه‌داشتن پدال CLUTCH</td></tr>
+            <tr><td>دنده بالاتر</td><td><kbd>↑</kbd> یا <kbd>W</kbd> یا <kbd>E</kbd></td><td>بالا بردن دسته‌دنده</td></tr>
+            <tr><td>دنده پایین‌تر</td><td><kbd>↓</kbd> یا <kbd>Q</kbd></td><td>پایین آوردن دسته‌دنده</td></tr>
+            <tr><td>انتخاب مستقیم دنده</td><td><kbd>1</kbd> تا <kbd>6</kbd></td><td>کشیدن دسته‌دنده به موقعیت موردنظر</td></tr>
+            <tr><td>مکث / ادامه</td><td><kbd>P</kbd> یا <kbd>Esc</kbd></td><td>دکمه منو / مکث</td></tr>
+            <tr><td>شروع دوباره</td><td><kbd>R</kbd></td><td>گزینه شروع مجدد در منو</td></tr>
+            <tr><td>قطع / وصل صدا</td><td><kbd>M</kbd></td><td>دکمه بلندگو</td></tr>
+            <tr><td>شروع یا تأیید مرحله</td><td><kbd>Enter</kbd></td><td>دکمه‌های روی صفحه</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice" style="margin-top:14px">
+        برای فعال شدن صدای بازی، پس از باز شدن صفحه یک بار با دکمه شروع یا یکی از کنترل‌ها تعامل کنید. این رفتار با محدودیت‌های پخش خودکار صدا در مرورگرها مرتبط است.
+      </div>
+    </section>
+
+    <section id="structure" class="section">
+      <div class="section-head">
+        <h2>۵. ساختار فایل‌های پروژه</h2>
+        <p>در نسخه فعلی، کدهای HTML، CSS و JavaScript بازی داخل یک فایل مستقل قرار گرفته‌اند.</p>
+      </div>
+      <div class="file-tree">index/
+├── index.html       # فایل اصلی بازی؛ شامل HTML، CSS و JavaScript
+├── README.md        # معرفی کوتاه پروژه در صفحه مخزن GitHub
+└── docs/
+    └── index.html   # همین صفحه مستندات آنلاین</div>
+    </section>
+
+    <section id="deployment" class="section">
+      <div class="section-head">
+        <h2>۶. استقرار و میزبانی با GitHub Pages</h2>
+        <p>GitHub Pages فایل‌های استاتیک مخزن را به یک وب‌سایت قابل دسترس از طریق اینترنت تبدیل می‌کند.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b>ساخت Repository</b><span>یک مخزن عمومی در GitHub برای نگهداری فایل‌های پروژه ایجاد می‌شود.</span></div>
+        <div class="step"><b>بارگذاری فایل‌ها</b><span>فایل بازی با نام <code>index.html</code> در ریشه مخزن و این صفحه در مسیر <code>docs/index.html</code> قرار می‌گیرد.</span></div>
+        <div class="step"><b>فعال‌سازی GitHub Pages</b><span>در مسیر Settings → Pages، گزینه Deploy from a branch، شاخه main و پوشه /(root) انتخاب می‌شود.</span></div>
+        <div class="step"><b>دریافت نشانی وب‌سایت</b><span>پس از پایان انتشار، بازی و مستندات از طریق نشانی‌های جداگانه در دسترس خواهند بود.</span></div>
+        <div class="step"><b>به‌روزرسانی</b><span>با Commit کردن تغییرات فایل‌ها در مخزن، GitHub Pages نسخه جدید را منتشر می‌کند.</span></div>
+      </div>
+      <div class="grid" style="margin-top:15px">
+        <article class="card span-6">
+          <h3>مشاهده بازی</h3>
+          <p>برای برگشت به صفحه اصلی و اجرای بازی از دکمه زیر استفاده کنید.</p>
+          <div style="margin-top:14px"><a class="btn btn-primary" href="../">اجرای V8 Muscle</a></div>
+        </article>
+        <article class="card span-6">
+          <h3>نشانی مستندات</h3>
+          <p>این صفحه در پوشه docs قرار دارد و از مسیر زیر منتشر می‌شود:</p>
+          <p style="margin-top:10px"><code dir="ltr">/index/docs/</code></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="limitations" class="section">
+      <div class="section-head"><h2>۷. محدودیت‌ها و نکات فنی</h2></div>
+      <article class="card span-12" style="width:100%">
+        <ul class="feature-list">
+          <li>GitHub Pages میزبان فایل‌های استاتیک است و کد سمت سرور مانند PHP را اجرا نمی‌کند.</li>
+          <li>رکوردهای بازی فقط در حافظه محلی همان مرورگر ذخیره می‌شوند.</li>
+          <li>این نسخه از Canvas دو‌بعدی استفاده می‌کند و بازی سه‌بعدی نیست.</li>
+          <li>برای اجرای بازی، مرورگر به‌روز و فعال بودن JavaScript لازم است.</li>
+          <li>پخش صدا معمولاً پس از اولین تعامل کاربر با صفحه فعال می‌شود.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="conclusion" class="section">
+      <div class="section-head">
+        <h2>۸. جمع‌بندی</h2>
+        <p>
+          V8 Muscle نمونه‌ای از یک وب‌سایت استاتیک تعاملی است. این پروژه نشان می‌دهد که با HTML، CSS و JavaScript
+          می‌توان یک تجربه قابل بازی در مرورگر ساخت و بدون تهیه هاست اختصاصی یا راه‌اندازی Backend، آن را با GitHub Pages منتشر کرد.
+          همچنین با قرار دادن صفحه راهنما در پوشه docs، مستندات پروژه نیز به‌صورت آنلاین در دسترس قرار می‌گیرد.
+        </p>
+      </div>
+      <a class="btn btn-primary" href="../">بازگشت به بازی V8 Muscle</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>V8 Muscle — مستندات پروژه</span>
+      <span>ساخته‌شده با HTML و CSS · میزبانی‌شده با GitHub Pages</span>
+    </div>
+  </footer>
+</body>
+</html>
